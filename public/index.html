@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CyberSafe helps you build safer digital habits and protect your online life.">
+    <title>CyberSafe - Cyber Security</title>
+    <style>
+        :root {
+            --ink: #10213a;
+            --muted: #68758a;
+            --paper: #f7fbff;
+            --navy: #07182f;
+            --blue: #1769e0;
+            --cyan: #42bfe6;
+            --line: #dde7f2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .nav {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            color: white;
+            background: var(--blue);
+            box-shadow: 0 8px 20px rgba(23, 105, 224, 0.22);
+        }
+
+        .brand-mark svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        .hero {
+            min-height: 530px;
+            display: grid;
+            align-items: center;
+            background:
+                radial-gradient(circle at 82% 30%, rgba(66, 191, 230, 0.18), transparent 22%),
+                linear-gradient(135deg, #07182f 0%, #0b2447 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            width: min(1180px, 100%);
+            min-height: 530px;
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            align-items: center;
+            gap: 40px;
+            margin: 0 auto;
+            padding: 64px 24px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            color: #73cff0;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 32px;
+            height: 2px;
+            background: var(--cyan);
+        }
+
+        h1 {
+            max-width: 660px;
+            margin: 0;
+            font-size: clamp(44px, 6vw, 74px);
+            line-height: 0.98;
+            letter-spacing: -0.055em;
+        }
+
+        .hero h1 span {
+            color: #67c9ef;
+        }
+
+        .hero-copy {
+            max-width: 590px;
+            margin: 24px 0 32px;
+            color: #becae0;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 22px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: 180ms ease;
+        }
+
+        .button-primary {
+            background: var(--cyan);
+            color: #06182e;
+        }
+
+        .button-primary:hover {
+            transform: translateY(-2px);
+            background: #70d3f2;
+        }
+
+        .button-secondary {
+            border-color: rgba(255, 255, 255, 0.22);
+            color: white;
+        }
+
+        .button-secondary:hover {
+            border-color: var(--cyan);
+        }
+
+        .shield {
+            width: min(390px, 90%);
+            aspect-ratio: 1;
+            justify-self: end;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(112, 211, 242, 0.18);
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, rgba(66, 191, 230, 0.16) 0 25%, transparent 26%),
+                radial-gradient(circle, rgba(66, 191, 230, 0.08) 0 46%, transparent 47%);
+            box-shadow: 0 0 80px rgba(66, 191, 230, 0.08);
+        }
+
+        .shield-inner {
+            width: 62%;
+            aspect-ratio: 0.86;
+            display: grid;
+            place-items: center;
+            clip-path: polygon(50% 0, 92% 16%, 86% 68%, 50% 100%, 14% 68%, 8% 16%);
+            background: linear-gradient(145deg, #65d1f3, #247fe2);
+            filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.24));
+        }
+
+        .shield-inner svg {
+            width: 44%;
+            color: white;
+        }
+
+        .topics {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 92px 24px 88px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 34px;
+        }
+
+        .section-heading h2 {
+            margin: 8px 0 0;
+            font-size: clamp(32px, 4vw, 48px);
+            letter-spacing: -0.04em;
+        }
+
+        .section-kicker {
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .section-heading p {
+            max-width: 420px;
+            margin: 0 0 4px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .topic-card {
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: white;
+            text-decoration: none;
+            transition: 180ms ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-6px);
+            border-color: #a9c9ef;
+            box-shadow: 0 18px 40px rgba(20, 49, 88, 0.10);
+        }
+
+        .topic-icon {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 42px;
+            border-radius: 14px;
+            color: var(--blue);
+            background: #edf5ff;
+        }
+
+        .topic-icon svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .topic-card h3 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .topic-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .topic-link {
+            margin-top: auto;
+            padding-top: 18px;
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .cta {
+            background: #edf6ff;
+        }
+
+        .cta-inner {
+            max-width: 1180px;
+            min-height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .cta h2 {
+            margin: 0 0 10px;
+            font-size: clamp(30px, 4vw, 44px);
+            letter-spacing: -0.04em;
+        }
+
+        .cta p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        footer {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8190a5;
+            background: white;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr 280px;
+            }
+
+            .topic-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .nav {
+                height: 68px;
+            }
+
+            .nav-links a:not(.button) {
+                display: none;
+            }
+
+            .nav-links {
+                gap: 0;
+            }
+
+            .nav-links .button {
+                min-height: 42px;
+                padding: 0 14px;
+                background: #edf5ff;
+                color: var(--blue);
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                min-height: 560px;
+                padding-top: 54px;
+                padding-bottom: 54px;
+            }
+
+            .hero h1 {
+                font-size: 46px;
+            }
+
+            .hero-copy {
+                font-size: 16px;
+            }
+
+            .shield {
+                display: none;
+            }
+
+            .topics {
+                padding-top: 68px;
+                padding-bottom: 68px;
+            }
+
+            .section-heading,
+            .cta-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topic-card {
+                min-height: 220px;
+            }
+
+            .topic-icon {
+                margin-bottom: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </span>
+            CyberSafe
+        </a>
+        <div class="nav-links">
+            <a href="#topics">Topics</a>
+            <a href="#about">About</a>
+            <a class="button button-primary" href="#topics">Learn Now</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="about">
+            <div class="hero-inner">
+                <div>
+                    <div class="eyebrow">Digital protection</div>
+                    <h1>Your digital <span>world.</span><br>Protected.</h1>
+                    <p class="hero-copy">
+                        Practical cybersecurity knowledge for everyday life.
+                        Learn how to spot threats, secure your accounts, and browse with confidence.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#topics">Explore topics <span aria-hidden="true">→</span></a>
+                        <a class="button button-secondary" href="#stay-safe">Cyber safety tips</a>
+                    </div>
+                </div>
+
+                <div class="shield" aria-hidden="true">
+                    <div class="shield-inner">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="topics" id="topics">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">Essential skills</div>
+                    <h2>Protect what matters</h2>
+                </div>
+                <p>Build the habits that keep your identity, data, and devices safe online.</p>
+            </div>
+
+            <div class="topic-grid">
+                <a class="topic-card" href="#stay-safe">
+                    <div class="topic-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="10" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <h3>Password Security</h3>
+                    <p>Create strong passwords and keep every account protected.</p>
+                    <span class="topic-link">Learn more →</span>
+                </a>
+
+                <a class="topic-card" href="#stay-safe">
+                    <div class="topic-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <path d="m3 7 9 6 9-6"/>
+                        </svg>
+                    </div>
+                    <h3>Phishing Awareness</h3>
+                    <p>Recognize suspicious messages before they become a threat.</p>
+                    <span class="topic-link">Learn more →</span>
+                </a>
+
+                <a class="topic-card" href="#stay-safe">
+                    <div class="topic-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+                        </svg>
+                    </div>
+                    <h3>Online Privacy</h3>
+                    <p>Control what you share and understand your digital footprint.</p>
+                    <span class="topic-link">Learn more →</span>
+                </a>
+
+                <a class="topic-card" href="#stay-safe">
+                    <div class="topic-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                            <path d="M12 8v4M12 16h.01"/>
+                        </svg>
+                    </div>
+                    <h3>Cyber Crime Awareness</h3>
+                    <p>Know the common scams and respond with confidence.</p>
+                    <span class="topic-link">Learn more →</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="cta" id="stay-safe">
+            <div class="cta-inner">
+                <div>
+                    <h2>Stay safe online!</h2>
+                    <p>Think before you click. Protect your digital world.</p>
+                </div>
+                <a class="button button-primary" href="#topics">Start learning →</a>
+            </div>
+        </section>
+    </main>
+<section id="report" style="max-width: 700px; margin: 3rem auto; padding: 2rem; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); font-family: inherit;">
+    <h2 style="color: #0f172a; margin-bottom: 0.5rem;">Report a Cyber Threat or Ask a Query</h2>
+    <p style="color: #64748b; margin-bottom: 1.5rem;">Submit a suspicious link, scam report, or cybersecurity question directly to our database.</p>
+    
+    <form id="cyberForm">
+        <input type="text" id="full_name" placeholder="Your Full Name" required style="width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+        
+        <input type="email" id="email" placeholder="Your Email Address" required style="width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+        
+        <select id="issue_type" required style="width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+            <option value="">-- Select Threat Category --</option>
+            <option value="Phishing / Scam Link">Phishing / Scam Link</option>
+            <option value="Account Hacked">Account Hacked</option>
+            <option value="UPI / Financial Fraud">UPI / Financial Fraud</option>
+            <option value="General Security Query">General Security Query</option>
+        </select>
+        
+        <textarea id="description" rows="4" placeholder="Describe the issue or question..." required style="width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;"></textarea>
+        
+        <button type="submit" style="background: #14b8a6; color: #ffffff; font-weight: bold; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; width: 100%; font-size: 16px;">Submit Report</button>
+    </form>
+    <p id="status" style="margin-top: 12px; font-weight: bold; text-align: center;"></p>
+</section>
+
+<script>
+    document.getElementById('cyberForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const statusText = document.getElementById('status');
+        statusText.style.color = '#0284c7';
+        statusText.textContent = 'Submitting...';
+
+        const payload = {
+            full_name: document.getElementById('full_name').value,
+            email: document.getElementById('email').value,
+            issue_type: document.getElementById('issue_type').value,
+            description: document.getElementById('description').value
+        };
+
+        try {
+            const res = await fetch('/api/report', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if (res.ok) {
+                statusText.style.color = '#16a34a';
+                statusText.textContent = data.success;
+                document.getElementById('cyberForm').reset();
+            } else {
+                statusText.style.color = '#dc2626';
+                statusText.textContent = data.error || 'Failed to save report.';
+            }
+        } catch (err) {
+            statusText.style.color = '#dc2626';
+            statusText.textContent = 'Cannot connect to server.';
+        }
+    });
+</script>
+.
+    <footer>
+        <span>© 2026 CyberSafe. Build safer digital habits.</span>
+    </footer>
+    
+</body>
+</html>
+
